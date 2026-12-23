@@ -160,7 +160,7 @@ details.stp .ans{border-top-color:rgba(255,255,255,.12)}details.stp summary::aft
 .bar.dragging button,.bar.dragging button.on{color:#fff}
 .bar.dragging button.hov{color:var(--red);transform:scale(1.08)}
 .bar button.on,.bar button.hov{filter:drop-shadow(1.2px 0 0 rgba(255,40,70,.45)) drop-shadow(-1.2px 0 0 rgba(40,190,255,.4))}
-/* Setup tab: a red dot always on the top right of its icon, so nobody misses the setup */
+/* Setup tab: a red dot on the top right of its icon. It shows when the page opens, then 2 min on / 2 min off; never while you are on Setup */
 .bar button.hot::after{content:"";position:absolute;top:3px;right:calc(50% - 21px);width:12px;height:12px;border-radius:50%;
  background:radial-gradient(circle at 35% 30%,#ff8a96,#FA243C 55%,#c4001c);box-shadow:0 0 0 2px #000,0 0 10px rgba(250,36,60,.9);animation:dotpulse 1.6s ease-in-out infinite;z-index:2}
 .bar button.hot::before{content:"";position:absolute;top:3px;right:calc(50% - 21px);width:12px;height:12px;border-radius:50%;background:rgba(250,36,60,.55);animation:dotring 1.6s ease-out infinite;z-index:1}
@@ -430,6 +430,14 @@ for(const h of sec.querySelectorAll('h3,h4')){
 if(steps.children.length)sub.after(box);
 const t=document.createElement('button');t.id='totop';t.setAttribute('aria-label','Back to top');t.textContent='↑';t.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(t);
 addEventListener('scroll',()=>t.classList.toggle('on',scrollY>1200),{passive:true});})();
+</script>
+<script>
+/* red dot on the Setup icon: on when the page opens, then 2 minutes on, 2 minutes off, and always off while Setup is open */
+(()=>{const b=document.querySelector('#bar [data-t=setup]');if(!b)return;const t0=Date.now(),P=120000;
+const upd=()=>{const shown=Math.floor((Date.now()-t0)/P)%2===0,onSetup=b.classList.contains('on');b.classList.toggle('hot',shown&&!onSetup)};
+const loop=()=>{upd();setTimeout(loop,P-((Date.now()-t0)%P)+30)};loop();
+new MutationObserver(upd).observe(b,{attributes:true,attributeFilter:['class']});
+document.addEventListener('visibilitychange',upd);})();
 </script>
 </body>
 </html>

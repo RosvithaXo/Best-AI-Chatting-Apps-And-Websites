@@ -51,7 +51,7 @@ The bar on every card goes from red, through orange and yellow, to green as the 
 - ✦ **Liquid glass look**: black background, clear glass cards with bright rims, red highlights
 - ✦ **Jelly buttons**: everything squishes and bounces when you tap it
 - ✦ **Glass tab bar**: press and hold, then drag the bubble to switch tabs
-- ✦ **Red dot on Setup**: always on the Setup icon, so nobody misses it
+- ✦ **Red dot on Setup**: shows when you open the page, then blinks on for 2 minutes and off for 2 minutes, and hides while you are on Setup
 - ✦ **Filters and sorting**: pick what a platform *must* pass, sort by score, name, fewest ads or most messages
 - ✦ **Works offline once loaded**: one single file, every picture built in
 
