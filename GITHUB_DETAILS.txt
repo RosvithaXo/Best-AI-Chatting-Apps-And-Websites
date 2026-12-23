@@ -1,43 +1,40 @@
-GitHub repository details (copy and paste)
+Best AI Chatting App - GitHub details (copy and paste)
+Site: https://rosvithaxo.github.io/Best-AI-Chatting-App/
 
-Repository name (pick one)
-  ai-chat-ranked
-  YOUR-USERNAME.github.io   (gives the short link https://YOUR-USERNAME.github.io/)
+FILES TO UPLOAD (top level of the repo, no folders)
+  index.html, README.md, cover.png, robots.txt, sitemap.xml
+  + the Google verification file (google....html) when you have it
 
-About > Description (max 350 characters)
-  ✦ 34 AI character chat platforms tested on side bots, lore, NSFW, ads and message limits. Ranked and colour-coded, with a full step-by-step setup guide and quick fixes. Liquid glass, jelly buttons. ✦
+ABOUT (repo main page, gear next to About)
+Description:
+  ✦ Best AI chatting app in 2026? I tested 34 AI character chat platforms by hand (Character.AI, Janitor AI, Hi Waifu, Moescape, Chai, PolyBuzz, Talkie, Spicychat and more) on side bots, lore books, NSFW, ads and free message limits. Ranked, colour-coded and filterable, with a full step-by-step setup guide, VPN and AdGuard tips and quick fixes ✦
+Website:
+  tick "Use your GitHub Pages website"
+Topics (type each, press space after each):
+  ai-chat ai-chatbot best-ai-chat-app character-ai character-ai-alternative
+  ai-companion ai-roleplay roleplay chatbot-comparison ai-tools
+  ranking tier-list comparison janitor-ai hiwaifu
+  moescape anime ai-girlfriend liquid-glass github-pages
 
-About > Website
-  https://YOUR-USERNAME.github.io/YOUR-REPO/
-  (or tick "Use your GitHub Pages website")
+SOCIAL PREVIEW
+  Settings > General > Social preview > Edit > Upload an image > cover.png
 
-About > Topics (type each one, press space or Enter after each)
-  ai-chat
-  ai-chatbot
-  character-ai
-  character-ai-alternative
-  ai-companion
-  roleplay
-  ai-roleplay
-  chatbot-comparison
-  comparison
-  ranking
-  tier-list
-  janitor-ai
-  hiwaifu
-  moescape
-  anime
-  liquid-glass
-  glassmorphism
-  github-pages
+PAGES
+  Settings > Pages > Source: Deploy from a branch > main > / (root) > Save
 
-Settings > General > Social preview
-  Upload cover.png (1280 x 640).
+GOOGLE SEARCH CONSOLE (search.google.com/search-console)
+  1. Add property > URL prefix > https://rosvithaxo.github.io/Best-AI-Chatting-App/
+  2. HTML file > Download (google....html). Do not rename or edit it.
+  3. Upload it to the repo, top level, next to index.html. Commit.
+  4. Wait 1-2 min, then press Verify in Search Console.
+  5. Sitemaps > type sitemap.xml > Submit.
+  6. URL inspection > paste the site link > Request indexing.
+  Keep the google....html file in the repo forever.
 
-Settings > Pages
-  Source: Deploy from a branch. Branch: main. Folder: / (root). Save.
+BING (optional, bing.com/webmasters)
+  Sign in > Import from Google Search Console (one tap, uses the same verification).
 
-After the site is live
-  In README.md, replace YOUR-USERNAME and YOUR-REPO in the "Open the site" link.
-  In index.html, the line <meta property="og:image" content="cover.png"> works best with the full address:
-  content="https://YOUR-USERNAME.github.io/YOUR-REPO/cover.png"
+MORE VISIBILITY
+  - Pin the repo on your GitHub profile (Customize your pins).
+  - Share the link where people ask for a Character.AI alternative or the best AI chat app.
+  - When you update the page, change the date in sitemap.xml (<lastmod>).
