@@ -8,7 +8,7 @@
 
 Every platform tried by hand, scored, and colour-coded, so you can see in one look which one is worth your time.
 
-### ☆ [Open the site](https://YOUR-USERNAME.github.io/YOUR-REPO/) ☆
+### ☆ [Open the site](https://rosvithaxo.github.io/Best-AI-Chatting-App/) ☆
 
 </div>
 
@@ -19,15 +19,9 @@ Every platform tried by hand, scored, and colour-coded, so you can see in one lo
 | Tab | What you get |
 |---|---|
 | **Home** | The winner, the backup, and how the testing was done |
-| **Setup** | The full step-by-step setup guide with screenshots, plus a *Jump to a step* menu at the top |
+| **Setup** | The full step-by-step setup guide, plus a *Jump to a step* menu at the top |
 | **Platforms** | All 34 platforms as cards. Filter, sort, and tap a card for the details |
 | **Info** | Quick fixes for VPN, cache, login, chat, ad and app problems |
-
-<div align="center">
-<img src="docs/home.png" width="31%" alt="Home tab">&nbsp;
-<img src="docs/platforms.png" width="31%" alt="Platforms tab">&nbsp;
-<img src="docs/setup.png" width="31%" alt="Setup tab">
-</div>
 
 ## ✦ The 5 tests
 
@@ -57,13 +51,13 @@ The bar on every card goes from red, through orange and yellow, to green as the 
 - ✦ **Liquid glass look**: black background, clear glass cards with bright rims, red highlights
 - ✦ **Jelly buttons**: everything squishes and bounces when you tap it
 - ✦ **Glass tab bar**: press and hold, then drag the bubble to switch tabs
-- ✦ **Red dot on Setup**: it stays until you open the setup once, so nobody misses it
+- ✦ **Red dot on Setup**: always on the Setup icon, so nobody misses it
 - ✦ **Filters and sorting**: pick what a platform *must* pass, sort by score, name, fewest ads or most messages
 - ✦ **Works offline once loaded**: one single file, every picture built in
 
 ## ✦ Host your own copy
 
-1. Make a **public** repository and upload `index.html`, `cover.png`, `README.md` and the `docs` folder.
+1. Make a **public** repository and upload `index.html`, `cover.png` and `README.md`.
 2. Go to **Settings > Pages** and set the source to **Deploy from a branch**, with the branch **main** and the folder **/ (root)**.
 3. Wait a minute or two. Your link shows at the top of that page.
 4. Optional: in **Settings > General > Social preview**, upload `cover.png` so shared links show the cover.
