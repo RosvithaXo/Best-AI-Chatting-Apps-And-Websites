@@ -1,0 +1,43 @@
+GitHub repository details (copy and paste)
+
+Repository name (pick one)
+  ai-chat-ranked
+  YOUR-USERNAME.github.io   (gives the short link https://YOUR-USERNAME.github.io/)
+
+About > Description (max 350 characters)
+  ✦ 34 AI character chat platforms tested on side bots, lore, NSFW, ads and message limits. Ranked and colour-coded, with a full step-by-step setup guide and quick fixes. Liquid glass, jelly buttons. ✦
+
+About > Website
+  https://YOUR-USERNAME.github.io/YOUR-REPO/
+  (or tick "Use your GitHub Pages website")
+
+About > Topics (type each one, press space or Enter after each)
+  ai-chat
+  ai-chatbot
+  character-ai
+  character-ai-alternative
+  ai-companion
+  roleplay
+  ai-roleplay
+  chatbot-comparison
+  comparison
+  ranking
+  tier-list
+  janitor-ai
+  hiwaifu
+  moescape
+  anime
+  liquid-glass
+  glassmorphism
+  github-pages
+
+Settings > General > Social preview
+  Upload cover.png (1280 x 640).
+
+Settings > Pages
+  Source: Deploy from a branch. Branch: main. Folder: / (root). Save.
+
+After the site is live
+  In README.md, replace YOUR-USERNAME and YOUR-REPO in the "Open the site" link.
+  In index.html, the line <meta property="og:image" content="cover.png"> works best with the full address:
+  content="https://YOUR-USERNAME.github.io/YOUR-REPO/cover.png"

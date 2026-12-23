@@ -2,6 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="34 AI character chat platforms tested on side bots, story knowledge, NSFW, ads and message limits. Ranked, colour-coded, with a full setup guide and FAQ.">
+<meta property="og:title" content="AI Chat Platforms: Ranked">
+<meta property="og:description" content="34 AI character chat platforms tested on 5 things. One winner, one backup, a full setup guide and quick fixes.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Chat Platforms: Ranked</title>
 <meta name="claude:search" content="Dark liquid-glass ranked comparison of 34 AI character chat platforms for anime fans, with jelly animations and a bottom tab bar. Tabs for Home, Setup, Platforms and Info, a troubleshooting FAQ for VPN, cache, login, chat and ad-blocking problems. Filter and sort by NSFW, side-character bots, lore books, ads and message limits. Hi Waifu is number one with a free USA VPN setup guide, Moescape AI is the backup. Similar to a tier list or comparison chart.">
@@ -152,6 +160,27 @@ details.stp .ans{border-top-color:rgba(255,255,255,.12)}details.stp summary::aft
 .bar.dragging button,.bar.dragging button.on{color:#fff}
 .bar.dragging button.hov{color:var(--red);transform:scale(1.08)}
 .bar button.on,.bar button.hov{filter:drop-shadow(1.2px 0 0 rgba(255,40,70,.45)) drop-shadow(-1.2px 0 0 rgba(40,190,255,.4))}
+/* Setup tab: a red dot on the top right of its icon until the setup has been opened once */
+.bar button.hot::after{content:"";position:absolute;top:3px;right:calc(50% - 21px);width:12px;height:12px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#ff8a96,#FA243C 55%,#c4001c);box-shadow:0 0 0 2px #000,0 0 10px rgba(250,36,60,.9);animation:dotpulse 1.6s ease-in-out infinite;z-index:2}
+.bar button.hot::before{content:"";position:absolute;top:3px;right:calc(50% - 21px);width:12px;height:12px;border-radius:50%;background:rgba(250,36,60,.55);animation:dotring 1.6s ease-out infinite;z-index:1}
+@keyframes dotpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes dotring{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+/* Setup: a "Jump to" menu at the top, and a back-to-top button for the long pages */
+.jump{padding:14px;margin:0 0 14px}
+.jump .lbl{display:block;margin:2px 2px 8px}.jump .lbl+.jrow{margin-bottom:12px}.jump .jrow:last-child{margin-bottom:0}
+.jrow{display:flex;flex-wrap:wrap;gap:6px}
+.jrow button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;color:#fff;border:0;cursor:pointer;
+ padding:6px 11px 6px 6px;border-radius:999px;background:var(--sheen),var(--fill);box-shadow:var(--spec-lite);transition:transform .45s var(--spring)}
+.jrow button.t{padding-left:11px}
+.jrow button b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--red);font-size:11px;box-shadow:var(--spec-lite)}
+.jrow button:active{transform:scale(.93,.9)}
+.stp.flash{animation:flash 1.2s ease}
+@keyframes flash{0%,100%{box-shadow:var(--spec),var(--drop)}25%{box-shadow:var(--spec),0 0 0 2px var(--red),0 0 30px rgba(250,36,60,.45),var(--drop)}}
+#totop{position:fixed;right:18px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:19;width:46px;height:46px;border-radius:50%;border:0;color:#fff;font-size:20px;font-weight:800;cursor:pointer;
+ background:var(--sheen),rgba(0,0,0,.25);box-shadow:var(--spec),var(--drop);backdrop-filter:saturate(1.6);-webkit-backdrop-filter:saturate(1.6);
+ opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .3s,transform .45s var(--spring)}
+#totop.on{opacity:1;transform:none;pointer-events:auto}#totop:active{transform:scale(.88)}
 </style>
 </head>
 <body>
@@ -346,7 +375,7 @@ if(!S.desc)T=T.reverse();
 T.forEach(([t,s,l])=>{if(l.length)h+=`<div class="tier">${t} <small>${s} · ${l.length}</small></div>`+l.map(card).join("")})}
 else h=L.map(card).join("");
 $("out").innerHTML=L.length?h:`<div class="empty">Nothing matches. Try removing a filter.</div>`}
-function show(t){if(t=="setup")document.querySelector('[data-t=setup]').classList.remove("hot");document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id==t));document.querySelectorAll("#bar button").forEach(b=>{const on=b.dataset.t==t;b.classList.toggle("on",on);if(on){b.classList.remove("jel");void b.offsetWidth;b.classList.add("jel")}});scrollTo({top:0});if(t=="lib")renderLib()}
+function show(t){if(t=="setup"){document.querySelector('[data-t=setup]').classList.remove("hot");try{localStorage.setItem("setupSeen","1")}catch(e){}}document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id==t));document.querySelectorAll("#bar button").forEach(b=>{const on=b.dataset.t==t;b.classList.toggle("on",on);if(on){b.classList.remove("jel");void b.offsetWidth;b.classList.add("jel")}});scrollTo({top:0});if(t=="lib")renderLib()}
 document.querySelectorAll("#bar button").forEach(b=>b.onclick=()=>show(b.dataset.t));
 document.addEventListener("pointerdown",e=>{const t=e.target.closest(".jy");if(t&&!t.classList.contains("card")){t.classList.remove("jel");void t.offsetWidth;t.classList.add("jel")}});
 C.forEach((c,i)=>{const b=document.createElement("button");b.className="btn jy";b.textContent=c;b.style.setProperty("--c",PAL[[1,3,4,7,9][i]]);b.onclick=()=>{S.f.has(i)?S.f.delete(i):S.f.add(i);b.classList.toggle("on");renderLib()};$("chips").appendChild(b)});
@@ -364,6 +393,7 @@ const say=ok=>{if(!ok){prompt("Press and hold to copy:",v);return}box.style.disp
 if(old(v))say(true);else if(navigator.clipboard)navigator.clipboard.writeText(v).then(()=>say(true),()=>say(false));else say(false)},true)})();
 </script>
 <script>
+try{if(localStorage.getItem("setupSeen"))document.querySelector('[data-t=setup]').classList.remove("hot")}catch(e){}
 /* glass bar lens: slides to the open tab; press and hold or drag to move it */
 (()=>{const bar=document.getElementById('bar');if(!bar)return;
 const L=document.createElement('span');L.className='lens';bar.prepend(L);
@@ -386,6 +416,21 @@ bar.addEventListener('click',e=>{if(skip){e.stopPropagation();e.preventDefault()
 new MutationObserver(()=>{if(!drag)place(cur())}).observe(bar,{subtree:true,attributes:true,attributeFilter:['class']});
 addEventListener('resize',()=>place(cur()));
 L.style.transition='none';place(cur());requestAnimationFrame(()=>L.style.transition='');})();
+</script>
+<script>
+/* Setup: build the "Jump to" menu from the steps and sections, and the back-to-top button */
+(()=>{const sec=document.getElementById('setup');if(!sec)return;
+const sub=sec.querySelector('.sub');const box=document.createElement('div');box.className='gl jump';
+const go=el=>{const y=el.getBoundingClientRect().top+scrollY-14;scrollTo({top:y,behavior:'smooth'});const c=el.closest('.stp')||el;c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')};
+let html='<span class="lbl">Jump to a step</span><div class="jrow" data-r="steps"></div><span class="lbl">More guides</span><div class="jrow" data-r="more"></div>';box.innerHTML=html;
+const steps=box.querySelector('[data-r=steps]'),more=box.querySelector('[data-r=more]');
+for(const h of sec.querySelectorAll('h3,h4')){
+ if(h.tagName=='H3'){const b=document.createElement('button');b.className='t';b.textContent=h.textContent.trim();b.onclick=()=>go(h);more.appendChild(b);continue}
+ if(h.closest('.stp')&&!more.children.length){const n=h.querySelector('.n');if(!n)continue;
+  const b=document.createElement('button');b.innerHTML='<b>'+n.textContent+'</b>';b.append(h.textContent.replace(n.textContent,'').trim());b.onclick=()=>go(h);steps.appendChild(b)}}
+if(steps.children.length)sub.after(box);
+const t=document.createElement('button');t.id='totop';t.setAttribute('aria-label','Back to top');t.textContent='↑';t.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(t);
+addEventListener('scroll',()=>t.classList.toggle('on',scrollY>1200),{passive:true});})();
 </script>
 </body>
 </html>
