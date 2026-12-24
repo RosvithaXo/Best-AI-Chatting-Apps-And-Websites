@@ -68,7 +68,7 @@ To update the site, upload a new `index.html` over the old one.
 
 ##  ★ Notes
 
-- Results are from hand testing at the time of writing. Platforms change their limits, ads and rules often, so check the details on a card before you sign up.
+- Results are from hand testing at the time of writing. Platforms change their limits, ads and rules often, but I'll try my best to update this page as much as possible so don't worry about it (I'll definitely update if the main 2 sites have any changes)
 - This is an independent guide. It isn't connected to any of the platforms listed.
 
 <div align="center">
