@@ -219,7 +219,7 @@ details.stp .ans{border-top-color:rgba(255,255,255,.12)}details.stp summary::aft
 <div class="gl hero">
 <span class="crown">🥇 #1 · THE ONLY WINNER</span>
 <h2>🥇 Hi Waifu</h2>
-<p style="margin:0;color:#ffe9ee">Passes everything. NSFW works only after the one-time setup.</p>
+<p style="margin:0;color:#ffe9ee">✅ <b>Passes everything.</b> NSFW works only after the one-time setup.</p>
 <div class="pills"><span>✓ Side bots</span><span>✓ Knows the story</span><span>✓ NSFW (needs setup)</span><span>✓ Minimal ads</span><span>✓ Unlimited chats</span></div>
 <div class="key" style="background:rgba(0,0,0,.3)">⚠ <b>Do the setup first.</b> Without it, NSFW won’t work on 🥇 Hi Waifu.</div><a class="go big jy" onclick="show('setup')">🔐 Start with the setup →</a><br><p class="hint">👇 Tap to copy the 🥇 Hi Waifu link (only after the setup):</p><a class="go s jy" href="https://www.hiwaifu.com/en" target="_blank" rel="noopener">📋 Copy: 🥇 Hi Waifu link (after setup)</a>
 <div class="lore" id="loreHW"><h4>📚 Lore books on 🥇 Hi Waifu</h4><div class="lr"><b>Limit</b><span>You can add <b>only ONE</b> lore book per chat.</span></div><div class="lr"><b>Works on</b><span>Any bot, even bots made by other people.</span></div><div class="lr"><b>Which one</b><span>Your own, or one made by another user.</span></div><div class="lr"><b>Creator’s one</b><span>You can <b>turn it off or replace it</b>. Tap <b>Default</b> to go back to it, even if it’s a public one the creator didn’t make.</span></div><div class="lr"><b>Make your own</b><span>You need to <b>publish it first</b>. Keep it private (only you) or public (anyone can use it).</span></div><div class="lr"><b>Entries</b><span><b>10 to 100</b>, for public and private. Each entry: up to <b>1000</b> characters and <b>1 to 8</b> keywords.</span></div><div class="lr"><b>Best choice</b><span>Lore books made by others are <b>good</b> here. If you want more detail and exactly what you want, make your own with Claude AI.</span></div><a class="go jy" data-go="lgHW">📖 See the full guide</a><a class="go s jy" href="https://claude.ai/" target="_blank" rel="noopener">✨ Make one with Claude AI →</a></div>
@@ -413,7 +413,7 @@ const D=[
 ["Flipped.Chat","flipped.chat","00022","None","Unlimited",""],
 ["Hi Waifu","hiwaifu.com/en","22222","Minimal","Unlimited","🥇 The only winner. NSFW needs the Setup tab steps (American VPN)."],
 ["inplay.art","inplay.art/en","00000","Has ads","Paid (some chats daily)",""],
-["Janitor AI","janitorai.com","21222","None","Unlimited","Lore books depend on the creator and can’t be attached to other bots. You have to make your own bot and lore book."],
+["Janitor AI","janitorai.com","21222","None","Unlimited","Lore books depend on the creator. They can’t be attached to other bots, and they can’t be attached to chats either. You have to make your own bot and lore book."],
 ["Moescape AI","moescape.ai","22222","Minimal","Unlimited","🥈 Use it as a replacement for 🥇 Hi Waifu. You can’t turn off or replace the creator’s lore book, so it gets 4.8/5."],
 ["OOC","ooc.ai","02022","None","Unlimited (characters, not stories)","Platform allows NSFW but bots refuse it (trained on Claude and Gemini)."],
 ["plotta.ai","plotta.ai","00021","None","30/day",""],
@@ -449,7 +449,7 @@ if(p.note)d.push(`<p>📝 ${p.note}</p>`);
 // lore book details are written once, in the Home cards, and shown here too
 const lb={"Hi Waifu":"loreHW","Moescape AI":"loreMO"}[p.n];if(lb)d.push(`<div class="lore">${$(lb).innerHTML}</div>`);
 d.push(`<p><a href="${p.u}" target="_blank" rel="noopener">${p.u.includes("hiwaifu.com")?"📋 Tap to copy "+EM[p.n]+" "+p.n+" link":"Visit "+EM[p.n]+" "+p.n+" →"}</a></p>`);
-return `<div class="gl card jy${p.n=="Hi Waifu"||p.bk?" best":""}" style="border-left:4px solid ${PAL[ci(p)]}" onclick="if(!event.target.closest('a,button')){this.classList.toggle('open');this.classList.remove('jel');void this.offsetWidth;this.classList.add('jel')}"><div class="hd"><span class="nm">${EM[p.n]||"💠"} ${p.n}${p.bk?' <small class="rep">Replacement</small>':""}</span><span class="sc" style="color:${PAL[ci(p)]};background:${PAL[ci(p)]}22;border-color:${PAL[ci(p)]}77">${p.sc}/5</span></div><div class="bg">${p.v.map((x,i)=>`<div class="b p${x}"><i>${sym[x]}</i>${SH[i]}</div>`).join("")}</div>${meter(p)}${f.length?`<div class="fl">Fails: ${f.join(", ")}</div>`:p.bk?`<div class="fl" style="color:var(--mid)">Misses only one small thing: can’t turn off or replace the creator’s lore book</div>`:p.sc==5?`<div class="fl g">Passes everything</div>`:`<div class="fl" style="color:var(--mid)">${h.length==1?"Misses only half a thing":"Only partly passes"}: ${h.join(", ")}</div>`}<div class="dt">${d.join("")}</div></div>`}
+return `<div class="gl card jy${p.n=="Hi Waifu"||p.bk?" best":""}" style="border-left:4px solid ${PAL[ci(p)]}" onclick="if(!event.target.closest('a,button')){this.classList.toggle('open');this.classList.remove('jel');void this.offsetWidth;this.classList.add('jel')}"><div class="hd"><span class="nm">${EM[p.n]||"💠"} ${p.n}${p.bk?' <small class="rep">Replacement</small>':""}</span><span class="sc" style="color:${PAL[ci(p)]};background:${PAL[ci(p)]}22;border-color:${PAL[ci(p)]}77">${p.sc}/5</span></div><div class="bg">${p.v.map((x,i)=>`<div class="b p${x}"><i>${sym[x]}</i>${SH[i]}</div>`).join("")}</div>${meter(p)}${f.length?`<div class="fl">Fails: ${f.join(", ")}</div>`:p.bk?`<div class="fl" style="color:var(--mid)"><b>Passes almost everything.</b> Misses only one small thing: can’t turn off or replace the creator’s lore book</div>`:p.sc==5?`<div class="fl g">✅ <b>Passes everything</b></div>`:`<div class="fl" style="color:var(--mid)">${h.length==1?"Misses only half a thing":"Only partly passes"}: ${h.join(", ")}</div>`}<div class="dt">${d.join("")}</div></div>`}
 function renderLib(){
 // "Count partial as pass": a partly-passing criterion (~) counts as a full pass, for the filters and for the score
 let L=P.map(p=>S.part&&!p.bk?{...p,sc:p.v.reduce((a,x)=>a+(x?2:0),0)/2}:p).filter(p=>[...S.f].every(i=>p.v[i]>=(S.part?1:2)));
@@ -458,7 +458,7 @@ const k={sc:p=>p.sc,nm:p=>p.n.toLowerCase(),ad:p=>p.v[3],ms:p=>p.v[4]}[S.so];
 // main key follows the direction; equal ones stay A to Z (on score, the replacement goes first)
 L.sort((a,b)=>{const x=k(a),y=k(b);if(x<y)return S.desc?1:-1;if(x>y)return S.desc?-1:1;return(S.so=="sc"?b.bk-a.bk:0)||a.n.localeCompare(b.n)});
 let h="";
-if(S.so=="sc"){const top=p=>p.n=="Hi Waifu"||p.bk;let T=[["🏆 Top picks","passes almost everything",L.filter(top)],["⭐ Close contenders","miss up to two things",L.filter(p=>!top(p)&&p.sc>=3)],["📉 Failed","kept for reference",L.filter(p=>!top(p)&&p.sc<3)]];
+if(S.so=="sc"){const top=p=>p.n=="Hi Waifu"||p.bk;let T=[["🏆 Top picks","the winner and its replacement",L.filter(top)],["⭐ Close contenders","miss up to two things",L.filter(p=>!top(p)&&p.sc>=3)],["📉 Failed","kept for reference",L.filter(p=>!top(p)&&p.sc<3)]];
 if(!S.desc)T=T.reverse();
 T.forEach(([t,s,l])=>{if(l.length)h+=`<div class="tier">${t} <small>${s} · ${l.length}</small></div>`+l.map(card).join("")})}
 else h=L.map(card).join("");
