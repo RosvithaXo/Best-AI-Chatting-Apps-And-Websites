@@ -8,7 +8,7 @@
 
 Every platform tried by hand, scored, and colour-coded, so you can see in one look which one is worth your time.
 
-### ☆ [Open the site] (https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/) ☆
+### ☆ [Open the site] ### https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/ ☆
 
 </div>
 
