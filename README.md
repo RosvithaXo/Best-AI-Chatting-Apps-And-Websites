@@ -19,7 +19,7 @@ Every platform tried by hand, scored, and colour-coded, so you can see in one lo
 
 | Tab | What you get |
 |---|---|
-| **Home** | The winner, the backup, and how the testing was done |
+| **Home** | The winner, the replacement, and how the testing was done |
 | **Setup** | The full step-by-step setup guide, plus a *Jump to a step* menu at the top |
 | **Lore Books** | How to link, replace, turn on or off and make your own lore books on Hi Waifu and Moescape AI, with screenshots, rules and limits |
 | **Platforms** | All 34 platforms as cards. Filter, sort, and tap a card for the details |
