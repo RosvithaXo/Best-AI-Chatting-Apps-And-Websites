@@ -9,8 +9,7 @@
 Every platform tried by hand, scored, and colour-coded, so you can see in one look which one is worth your time.
 
 
-###   ❤︎ ★  [![Open The Site](https://img.shields.io/badge/Open%20The%20Site-ff0000?style=for-the-badge&labelColor=black)](https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/)    ❤︎ ★
-
+###   ❤︎ ★  [Open The Site](https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/)    ❤︎ ★
 
 ---
 
