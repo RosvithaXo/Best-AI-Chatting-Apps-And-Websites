@@ -2,20 +2,20 @@
 
 <img src="cover.png" alt="AI Chat Platforms Ranked: 34 AI character chat platforms tested on 5 things" width="100%">
 
-# ♡✦ AI Chat Platforms: Ranked ✦♡
+#  ☆ AI Chat Platforms: Ranked ♡
 
 **34 AI character chat platforms. 5 tests. 1 winner.**
 
 Every platform tried by hand, scored, and colour-coded, so you can see in one look which one is worth your time.
 
 
-### ☆ ❤︎♡ [Open The Site](https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/) ♡❤︎ ☆
+###  ❤︎ ★  [Open The Site](https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/)    ❤︎ ★
 
 
 
 ---
 
-## ✦ What's inside
+## ★ What's inside
 
 | Tab | What you get |
 |---|---|
@@ -24,7 +24,7 @@ Every platform tried by hand, scored, and colour-coded, so you can see in one lo
 | **Platforms** | All 34 platforms as cards. Filter, sort, and tap a card for the details |
 | **Info** | Quick fixes for VPN, cache, login, chat, ad and app problems |
 
-## ✦ The 5 tests
+##  ❤︎ The 5 tests
 
 Every platform is checked on the same five things:
 
@@ -36,7 +36,7 @@ Every platform is checked on the same five things:
 
 A pass is worth 1 point and a partial pass ½ point, so the best score is **5/5**.
 
-## ✦ Colour key
+##  ☆ Colour key
 
 | Colour | Meaning |
 |---|---|
@@ -47,16 +47,16 @@ A pass is worth 1 point and a partial pass ½ point, so the best score is **5/5*
 
 The bar on every card goes from red, through orange and yellow, to green as the score climbs.
 
-## ✦ Little things you'll notice
+## ♡ Little things you'll notice
 
-- ✦ **Liquid glass look**: black background, clear glass cards with bright rims, red highlights
-- ✦ **Jelly buttons**: everything squishes and bounces when you tap it
-- ✦ **Glass tab bar**: press and hold, then drag the bubble to switch tabs
-- ✦ **Red dot on Setup**: shows when you open the page, then blinks on for 2 minutes and off for 2 minutes, and hides while you are on Setup
-- ✦ **Filters and sorting**: pick what a platform *must* pass, sort by score, name, fewest ads or most messages
-- ✦ **Works offline once loaded**: one single file, every picture built in
+- ✴︎ **Liquid glass look**: black background, clear glass cards with bright rims, red highlights
+- ✴︎ **Jelly buttons**: everything squishes and bounces when you tap it
+- ✴︎ **Glass tab bar**: press and hold, then drag the bubble to switch tabs
+- ✴︎ **Red dot on Setup**: shows when you open the page, then blinks on for 2 minutes and off for 2 minutes, and hides while you are on Setup
+- ✴︎ **Filters and sorting**: pick what a platform *must* pass, sort by score, name, fewest ads or most messages
+- ✴︎ **Works offline once loaded**: one single file, every picture built in
 
-## ✦ Host your own copy
+##  Host your own copy
 
 1. Make a **public** repository and upload `index.html`, `cover.png` and `README.md`.
 2. Go to **Settings > Pages** and set the source to **Deploy from a branch**, with the branch **main** and the folder **/ (root)**.
@@ -65,7 +65,7 @@ The bar on every card goes from red, through orange and yellow, to green as the 
 
 To update the site, upload a new `index.html` over the old one.
 
-## ✦ Notes
+##  ★ Notes
 
 - Results are from hand testing at the time of writing. Platforms change their limits, ads and rules often, so check the details on a card before you sign up.
 - Some platforms allow adult content. That part is for adults (18+) only.
@@ -77,6 +77,6 @@ To update the site, upload a new `index.html` over the old one.
 
 ♡ ☆ Tested and written by **Rosvitha** ☆ ♡
 
-*If it helped you, leave a star on the repo* ✦ ❤︎
+❤︎⁠ *If it helped you, leave a star on the repo*  ★
 
 </div>
