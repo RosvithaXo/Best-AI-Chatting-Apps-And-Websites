@@ -2,14 +2,14 @@
 
 <img src="cover.png" alt="AI Chat Platforms Ranked: 34 AI character chat platforms tested on 5 things" width="100%">
 
-# ✦ AI Chat Platforms: Ranked ✦
+# ♡✦ AI Chat Platforms: Ranked ✦♡
 
 **34 AI character chat platforms. 5 tests. 1 winner.**
 
 Every platform tried by hand, scored, and colour-coded, so you can see in one look which one is worth your time.
 
 
-### ☆ <span style="color: blue;">[Open The Site](https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/)</span> ☆
+### ☆ ❤︎♡ [Open The Site](https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/) ♡❤︎ ☆
 
 
 
@@ -75,8 +75,8 @@ To update the site, upload a new `index.html` over the old one.
 
 ---
 
-☆ Tested and written by **Rosvitha** ☆
+♡ ☆ Tested and written by **Rosvitha** ☆ ♡
 
-*If it helped you, leave a star on the repo* ✦
+*If it helped you, leave a star on the repo* ✦ ❤︎
 
 </div>
