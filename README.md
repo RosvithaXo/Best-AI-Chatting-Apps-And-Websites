@@ -13,12 +13,15 @@ Every platform tried by hand, scored, and colour-coded, so you can see in one lo
 
 ---
 
+</div>
+
 ## ★ What's inside
 
 | Tab | What you get |
 |---|---|
 | **Home** | The winner, the backup, and how the testing was done |
 | **Setup** | The full step-by-step setup guide, plus a *Jump to a step* menu at the top |
+| **Lore Books** | How to link, replace, turn on or off and make your own lore books on Hi Waifu and Moescape AI, with screenshots, rules and limits |
 | **Platforms** | All 34 platforms as cards. Filter, sort, and tap a card for the details |
 | **Info** | Quick fixes for VPN, cache, login, chat, ad and app problems |
 
@@ -50,7 +53,7 @@ The bar on every card goes from red, through orange and yellow, to green as the 
 - ✴︎ **Liquid glass look**: black background, clear glass cards with bright rims, red highlights
 - ✴︎ **Jelly buttons**: everything squishes and bounces when you tap it
 - ✴︎ **Glass tab bar**: press and hold, then drag the bubble to switch tabs
-- ✴︎ **Red dot on Setup**: shows when you open the page, then blinks on for 2 minutes and off for 2 minutes, and hides while you are on Setup
+- ✴︎ **Red dot on Setup**: shows when you open the page, then blinks on for 2 minutes and off for 2 minutes, and hides while you are on Setup. Annoyed by it? You can stop it in the Setup or Info tab
 - ✴︎ **Filters and sorting**: pick what a platform *must* pass, sort by score, name, fewest ads or most messages
 - ✴︎ **Works offline once loaded**: one single file, every picture built in
 
