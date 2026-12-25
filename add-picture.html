@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Add a picture</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070103 radial-gradient(circle at 15% 0,#3a0612,transparent 45%) no-repeat;color:#fff;font:17px/1.5 -apple-system,Inter,Roboto,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 60px}h1{font-size:32px;line-height:1.15;margin:6px 0 4px;letter-spacing:-.02em}h1 span{color:#ff3a52}.sub{color:#c9bfc1;margin:0 0 18px}
+section{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:16px;margin:0 0 14px}h2{font-size:20px;margin:0 0 12px;display:flex;gap:10px;align-items:center}h2 b{flex:none;background:#d9142f;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sp label{position:relative;cursor:pointer}.sp input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.sp span{display:flex;min-height:50px;align-items:center;padding:8px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.3);font-weight:600}
+.sp input:checked+span{background:#c4122b;border-color:#ff8a99}.sp input:focus-visible+span,button:focus-visible,a:focus-visible,.pick input:focus-visible+span,input[type=range]:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
+.big{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:56px;padding:10px 16px;border-radius:28px;border:0;font-family:inherit;font-weight:700;font-size:18px;line-height:1.3;color:#fff;background:#c4122b;text-decoration:none;cursor:pointer}.big.g{background:#107a35}.big[disabled]{background:#3a3336;color:#cfc6c8;cursor:not-allowed}
+.pick{position:relative;display:block}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#cr{margin-top:14px}canvas{display:block;width:min(100%,300px);aspect-ratio:1;margin:0 auto 6px;border-radius:26%;touch-action:none;cursor:grab;background:#1a0a0e}.h{color:#c9bfc1;font-size:15px;margin:6px 0;text-align:center}
+.r{display:flex;align-items:center;gap:12px;min-height:44px}.r span{width:92px;flex:none}.r input{flex:1;min-width:0;accent-color:#ff3a52;height:32px}ol{margin:0 0 14px;padding-left:24px}li{margin:4px 0}#msg{margin:12px 0 0;font-weight:600}code{white-space:nowrap;background:#2b1218;padding:2px 7px;border-radius:7px;font-size:16px}.n{margin:14px 0 0;color:#ffe2a6;font-size:15.5px}
+</style></head><body><main>
+<h1>📷 Add a <span>picture</span></h1><p class="sub">Pick a place, pick a picture, save it, upload it.</p>
+<section><h2 id="q1"><b>1</b>Where should it go?</h2><div class="sp" role="radiogroup" aria-labelledby="q1" id="sp"></div></section>
+<section><h2><b>2</b>Choose your picture</h2><label class="pick"><input type="file" accept="image/*" id="f" aria-label="Choose your picture"><span class="big" id="fl">🖼 Choose a picture</span></label>
+<div id="cr" hidden><canvas id="c" width="420" height="420" role="img" aria-label="How your picture will look"></canvas><p class="h">Drag the picture to move it.</p>
+<label class="r"><span>Zoom</span><input type="range" id="z" min="1" max="4" step=".01" value="1"></label><label class="r"><span>Left, right</span><input type="range" id="x" min="0" max="1" step=".005" value=".5"></label><label class="r"><span>Up, down</span><input type="range" id="y" min="0" max="1" step=".005" value=".25"></label></div></section>
+<section><h2><b>3</b>Save it</h2><button class="big g" id="s" disabled>⬇️ Save the picture</button><p id="msg" role="status"></p></section>
+<section><h2><b>4</b>Upload it</h2><ol><li>Tap the button. Sign in to GitHub if it asks.</li><li>Tap <b>choose your files</b> and pick <code id="nm"></code></li><li>Tap <b>Commit changes</b>.</li><li>Wait 5 to 10 minutes, then look in a private window.</li></ol><a class="big" href="https://github.com/rosvithaxo/Best-AI-Chatting-Apps-And-Websites/upload/main" target="_blank" rel="noopener">⬆️ Open my GitHub upload page</a>
+<p class="n">⚠ The name must be exactly the same. If your phone saved it with a (1) in the name, delete the older one from Downloads and save it again here.</p></section>
+<p class="h">Your picture stays on your device until you upload it. This is an 18+ site, so no pictures of kids.</p>
+</main><script>
+const $=i=>document.getElementById(i),P=[['🏠 Home, top','top-home.jpg'],['💌 Home, my note','ai-hoshino-1.jpg'],['📋 Platforms','ai-hoshino-2.jpg'],['📚 Lore Books','ai-hoshino-3.jpg'],['⭐ Reviews','ai-hoshino-4.jpg'],['ℹ️ Info','ai-hoshino-5.jpg']];
+let im=null,name=P[0][1];const c=$('c'),k=c.getContext('2d');
+$('sp').innerHTML=P.map((p,i)=>`<label><input type="radio" name="p" value="${p[1]}"${i?'':' checked'}><span>${p[0]}</span></label>`).join('');
+const nm=()=>{$('nm').textContent=name;$('msg').textContent=''};nm();$('sp').onchange=e=>{name=e.target.value;nm()};
+const fit=()=>{const s=Math.max(420/im.naturalWidth,420/im.naturalHeight)*$('z').value;return[im.naturalWidth*s,im.naturalHeight*s]};
+function draw(){if(!im)return;const[w,h]=fit();k.fillStyle='#14060a';k.fillRect(0,0,420,420);k.imageSmoothingQuality='high';k.drawImage(im,(420-w)*$('x').value,(420-h)*$('y').value,w,h);$('msg').textContent=''}
+['x','y','z'].forEach(i=>$(i).oninput=draw);
+$('f').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),n=new Image;n.onload=()=>{im=n;$('z').value=1;$('x').value=.5;$('y').value=.25;$('cr').hidden=false;$('s').disabled=false;$('fl').textContent='🖼 Choose a different picture';draw()};n.onerror=()=>{$('msg').textContent='This picture could not be opened. Take a screenshot of it and choose the screenshot.'};n.src=u};
+let d=null;c.onpointerdown=e=>{d=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!d||!im)return;const[w,h]=fit(),q=420/c.clientWidth,m=(i,a,b)=>{if(b>420.5)$(i).value=+$(i).value-a*q/(b-420)};m('x',e.clientX-d[0],w);m('y',e.clientY-d[1],h);d=[e.clientX,e.clientY];draw()};c.onpointerup=c.onpointercancel=()=>d=null;
+$('s').onclick=()=>c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();a.remove();$('msg').textContent='✅ Saved as '+name+'. Now do step 4.'},'image/jpeg',.88);
+</script></body></html>
