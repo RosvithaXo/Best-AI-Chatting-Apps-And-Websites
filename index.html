@@ -361,7 +361,8 @@ h1:focus,h1:focus-visible{outline:0!important;box-shadow:none!important}
 .rvbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:21;width:min(420px,calc(100vw - 20px));padding:13px 14px;border-radius:22px;background:#1d1318;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 16px 44px rgba(0,0,0,.75);animation:rvup .45s var(--spring)}
 @keyframes rvup{from{opacity:0;transform:translate(-50%,26px)}}
 .rvbar p{margin:0 44px 10px 2px;font-size:16.5px;font-weight:800;line-height:1.3}.rvbar .rvrow .go,.rvbar .rvrow .btn{flex:1 1 auto;justify-content:center;text-align:center}.rvx{position:absolute;right:6px;top:4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:19px;cursor:pointer}
-.aihs{display:grid;place-items:center;font-size:46px;background:linear-gradient(140deg,rgba(250,36,60,.55),rgba(60,6,16,.9));position:relative}.aihs i{position:absolute;right:7px;bottom:5px;font-style:normal;font-size:23px}
+.v{scroll-margin-top:3000px}
+.aihs{overflow:hidden;box-shadow:var(--spec-lite),0 0 22px rgba(255,36,66,.45),0 8px 20px rgba(0,0,0,.4)}.aihs svg{display:block;width:100%;height:100%}.lkg{animation:lkg 3.2s ease-in-out infinite}.lks{animation:lkg 2.4s ease-in-out infinite}.lks:nth-child(even){animation-delay:-1.2s}@keyframes lkg{50%{opacity:.45}}
 .btn{text-decoration:none}
 </style>
 </head>
@@ -412,7 +413,7 @@ h1:focus,h1:focus-visible{outline:0!important;box-shadow:none!important}
 
 <section class="v" id="setup">
 <h1>🥇 Hi Waifu <span>NSFW setup</span></h1>
-<div class="aih aihs" aria-hidden="true">🔐<i>⭐</i></div>
+<div class="aih aihs" aria-hidden="true"><svg viewBox="0 0 92 92" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><radialGradient id="lkb" cx=".5" cy=".56" r=".62"><stop offset="0" stop-color="#7a0a20"/><stop offset=".55" stop-color="#2c040d"/><stop offset="1" stop-color="#0b0204"/></radialGradient><path id="lk" d="M32 41V31.5a14 14 0 0 1 28 0V41M31 41h30a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H31a8 8 0 0 1-8-8V49a8 8 0 0 1 8-8z"/><path id="sp" d="M0-6Q.8-.8 6 0 .8.8 0 6-.8.8-6 0-.8-.8 0-6z"/></defs><rect width="92" height="92" fill="url(#lkb)"/><g class="lkg" stroke="#ff2442"><use href="#lk" stroke-width="15" opacity=".1"/><use href="#lk" stroke-width="10" opacity=".18"/><use href="#lk" stroke-width="6.5" opacity=".38"/></g><use href="#lk" stroke="#ff4b64" stroke-width="3.8"/><use href="#lk" stroke="#ffe3e7" stroke-width="1.5"/><g stroke="#ffb800"><path d="M46 48.2l3 6.2 6.8.9-5 4.7 1.3 6.8L46 63.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z" stroke-width="7" opacity=".28"/></g><path d="M46 48.2l3 6.2 6.8.9-5 4.7 1.3 6.8L46 63.5l-6.1 3.3 1.3-6.8-5-4.7 6.8-.9z" fill="#ffd84a" stroke="#fff3bf" stroke-width="1.2"/><g fill="#ffd9de"><use href="#sp" class="lks" transform="translate(76 22)"/><use href="#sp" class="lks" transform="translate(15 33) scale(.7)"/><use href="#sp" class="lks" transform="translate(79 47) scale(.5)"/><use href="#sp" class="lks" transform="translate(18 15) scale(.45)"/></g></svg></div>
 <p class="sub">Do this once.</p>
 <div data-rv="guide" data-at="top"></div>
 <div class="gl stp dotset"><h4>🔴 Red dot on the Setup icon</h4><p class="dt1"></p><button type="button" class="btn jy dotb"></button></div>
