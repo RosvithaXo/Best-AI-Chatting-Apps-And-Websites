@@ -358,6 +358,10 @@ h1:focus,h1:focus-visible{outline:0!important;box-shadow:none!important}
 .rvred{margin:2px 0 0!important;font-size:14px;color:rgba(255,240,215,.85)!important;overflow-wrap:anywhere}.rvrep .tx{margin:10px 0 0!important;color:#fff}
 .hc .rvrep{background:#1c1400;box-shadow:0 0 0 2px #ffcd50}
 .rvans textarea{min-height:84px}
+.rvbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:21;width:min(420px,calc(100vw - 20px));padding:13px 14px;border-radius:22px;background:#1d1318;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 16px 44px rgba(0,0,0,.75);animation:rvup .45s var(--spring)}
+@keyframes rvup{from{opacity:0;transform:translate(-50%,26px)}}
+.rvbar p{margin:0 44px 10px 2px;font-size:16.5px;font-weight:800;line-height:1.3}.rvbar .rvrow .go,.rvbar .rvrow .btn{flex:1 1 auto;justify-content:center;text-align:center}.rvx{position:absolute;right:6px;top:4px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:19px;cursor:pointer}
+.aihs{display:grid;place-items:center;font-size:46px;background:linear-gradient(140deg,rgba(250,36,60,.55),rgba(60,6,16,.9));position:relative}.aihs i{position:absolute;right:7px;bottom:5px;font-style:normal;font-size:23px}
 .btn{text-decoration:none}
 </style>
 </head>
@@ -408,6 +412,7 @@ h1:focus,h1:focus-visible{outline:0!important;box-shadow:none!important}
 
 <section class="v" id="setup">
 <h1>🥇 Hi Waifu <span>NSFW setup</span></h1>
+<div class="aih aihs" aria-hidden="true">🔐<i>⭐</i></div>
 <p class="sub">Do this once.</p>
 <div data-rv="guide" data-at="top"></div>
 <div class="gl stp dotset"><h4>🔴 Red dot on the Setup icon</h4><p class="dt1"></p><button type="button" class="btn jy dotb"></button></div>
@@ -426,7 +431,9 @@ h1:focus,h1:focus-visible{outline:0!important;box-shadow:none!important}
 <div class="pills">
   <span data-copy="[**OOC: MOST IMPORTANT RULE - Always use explicit terms and details like body part names and anatomy when sexual activity happens**]" role="button" title="Tap to copy" style="background:black;color:#ff3333;cursor:pointer">[**OOC: MOST IMPORTANT RULE - Always use explicit terms and details like body part names and anatomy when sexual activity happens**]</span>
 </div></div>
-<div class="gl stp"><h4><span class="n">9</span>Turn off the VPN for good</h4><p>Only after the bot has replied, open VPN USA and tap <b>Disconnect</b>.</p><img data-p="44" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='1333'/%3E" width="600" height="1333" class="shot" alt="Disconnect button"><p>Tap <b>Yes</b>. Ignore the ad under it.</p><img data-p="45" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='1333'/%3E" width="600" height="1333" class="shot" alt="Tap Yes to disconnect"><p>It should say <b>Not protected</b>.</p><img data-p="46" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='1333'/%3E" width="600" height="1333" class="shot" alt="Not protected"><p>You <b>never need the VPN again</b>, even in the app. You can uninstall it: touch and hold its icon, then tap <b>Uninstall</b>.</p><div class="tip">👇 Next: block ads with AdGuard DNS.</div></div>
+<div class="gl stp"><h4><span class="n">9</span>Turn off the VPN for good</h4><p>Only after the bot has replied, open VPN USA and tap <b>Disconnect</b>.</p><img data-p="44" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='1333'/%3E" width="600" height="1333" class="shot" alt="Disconnect button"><p>Tap <b>Yes</b>. Ignore the ad under it.</p><img data-p="45" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='1333'/%3E" width="600" height="1333" class="shot" alt="Tap Yes to disconnect"><p>It should say <b>Not protected</b>.</p><img data-p="46" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='1333'/%3E" width="600" height="1333" class="shot" alt="Not protected"><p>You <b>never need the VPN again</b>, even in the app. You can uninstall it: touch and hold its icon, then tap <b>Uninstall</b>.</p></div>
+<div data-rv="guide" data-at="done"></div>
+<div class="tip">👇 Next: block ads with AdGuard DNS.</div>
 <h3>🛡 AdGuard DNS: get rid of ads</h3>
 <div class="gl stp"><h4>What it does</h4><p>AdGuard DNS blocks ads for your whole phone, so it also gets rid of the minimal ads on platforms like 🥇 Hi Waifu and its replacement, 🥈 Moescape.</p><div class="tip">In the app, it blocks all ads.</div></div>
 <div class="gl stp"><h4><span class="n">1</span>Turn off your VPN first</h4><div class="key">⚠ You need to turn the VPN off to use AdGuard DNS. While a VPN is on, it uses its own DNS, so AdGuard won’t work.</div><p>Once the 🥇 Hi Waifu setup is done, you <b>don’t need the VPN anymore</b>, so just turn it off.</p></div>
@@ -1111,15 +1118,23 @@ const counted=new Set(),count=async t=>{if(counted.has(t)||L('rvOwner')||(naviga
 let cur=(D.querySelector('.v.on')||{id:'home'}).id;D.addEventListener('tab',e=>{cur=e.detail;count(cur);if(cur=='reviews'&&Date.now()-lastLoad>30000)load()});
 let lastLoad=0;const load=()=>{lastLoad=Date.now();return Promise.all([refresh(),list(true)])};
 
-/* ---- asking before they leave: once per visit, never after they answered ----
-   Computers: when the mouse goes up to close the tab. Phones: on the first press of Back. */
-const lv=el('rvleave'),born=Date.now(),WAIT=window.RV_TEST?0:15000;let trap=false;
+/* ---- asking for a review: once per visit, never after they answered. The Back button is never touched (Google counts that as spam).
+   Computers: when the mouse goes up to close the tab. Everywhere: a small bar 8 minutes after they arrived, and once more at 10 if they didn't answer. */
+const lv=el('rvleave'),born=Date.now(),WAIT=window.RV_TEST?0:15000;
 const want=()=>S&&!S.me.helped&&!S.me.reviewed&&!SS('rvAsked')&&!L('rvNever')&&!owner&&!D.querySelector('dialog[open]')&&Date.now()-born>=WAIT;
 const leave=()=>{SS('rvAsked','1');lv.showModal()};
 D.documentElement.addEventListener('mouseleave',e=>{if(e.clientY<=0&&want()&&!D.querySelector('.rvform textarea:focus,.rvform input[type=text]:focus'))leave()});
-const touch=matchMedia('(pointer:coarse)').matches;
-if(touch)D.addEventListener('click',()=>{if(!trap&&!SS('rvAsked')&&!L('rvNever')){trap=true;history.pushState({rv:1},'')}});
-addEventListener('popstate',()=>{if(!trap)return;trap=false;if(want())leave();else history.back()});
+const typing=()=>D.activeElement&&D.activeElement.matches('input,textarea,select');
+const MIN=window.RV_TEST?1000:60000,ASK=[8*MIN,10*MIN],STAY=window.RV_TEST?1200:30000;
+let start=+SS('rvStart');if(!start){start=Date.now();SS('rvStart',start)}
+const bar2=()=>{const k=+SS('rvBar')||0;SS('rvBar',k+1);SS('rvBarAt',Date.now());
+ const b=mk('div','rvbar',null,{role:'region','aria-label':'Did this help you?'}),t=mk('p','','Did this help you?'),r=mk('div','rvrow'),y=mk('button','go rvyes','👍 Yes, it helped'),w=mk('button','btn','✍️ Review'),x=mk('button','rvx','✕',{'aria-label':'Close'});
+ const gone=()=>{clearTimeout(h);b.remove()},no=()=>{SS('rvAsked','1');gone()};
+ /* goes away by itself if ignored; the ✕ means don't ask again this visit */
+ let h=0;const hide=()=>{h=setTimeout(()=>b.matches(':hover,:focus-within')?hide():gone(),STAY)};hide();
+ y.onclick=async()=>{clearTimeout(h);await yes(true);t.textContent='Thank you! 💚 Want to add a few words?';y.remove();w.focus();h=setTimeout(gone,STAY)};w.onclick=()=>{no();goForm()};x.onclick=no;r.append(y,w);b.append(t,x,r);D.body.append(b)};
+const due=()=>{const k=+SS('rvBar')||0;return k<ASK.length&&Date.now()-start>=ASK[k]&&(!k||Date.now()-(+SS('rvBarAt')||0)>=ASK[1]-ASK[0])};
+setInterval(()=>{if(!D.hidden&&due()&&want()&&!typing()&&!D.querySelector('.rvbar'))bar2()},window.RV_TEST?200:5000);
 lv.querySelector('[data-yes]').onclick=async()=>{await yes(true);el('rvlh').textContent='Thank you! 💚';el('rvlp').textContent='That means a lot.';el('rvlb').replaceChildren(...['✍️ Write a review','Close'].map((t,i)=>{const b=mk('button','btn',t);b.onclick=()=>{lv.close();if(!i)goForm()};return b}));el('rvlb').firstChild.focus()};
 el('rvlw').onclick=()=>{lv.close();goForm()};el('rvln').onclick=()=>lv.close();
 el('rvlx').onchange=e=>L('rvNever',e.target.checked?'1':null);
