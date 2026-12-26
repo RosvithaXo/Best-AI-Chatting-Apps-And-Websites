@@ -315,8 +315,8 @@ details.stp .ans{border-top-color:rgba(255,255,255,.12)}details.stp summary::aft
 @media(max-width:400px){.bar{width:calc(100% - 16px);padding:7px 5px}.bar button{font-size:11px!important}}
 
 /* ===== easier to read and use ===== */
-/* the tab bar keeps its glass rim, but is dark enough that the page behind it no longer mixes with the words */
-.bar{background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 55%),rgba(8,5,8,.86)!important}
+/* the tab bar is fully see-through: only the glass rim, no blur, no tint */
+.bar{background:none!important}
 .t2 .rvtop{grid-template-columns:1fr}.t2 .rvh time{white-space:normal;margin-left:0;display:block}
 [data-rv=owner]{margin-top:14px}
 .stp2{background:linear-gradient(90deg,var(--mid) var(--p),rgba(255,255,255,.32) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0}
@@ -346,12 +346,10 @@ h1:focus,h1:focus-visible{outline:0!important;box-shadow:none!important}
 @media(forced-colors:active){.rvb i u,.rvch button i{forced-color-adjust:none}}
 
 /* pictures and contact */
-.aih{float:left;width:92px;height:92px;object-fit:cover;object-position:50% 25%;border-radius:24px;margin:2px 14px 12px 0;box-shadow:var(--spec-lite),0 8px 20px rgba(0,0,0,.4)}
-.aih.sm+.sub{min-height:96px;display:flex;align-items:center;margin-bottom:12px}
-/* top pictures: whole picture at its real size, no box, no cropping (shrinks only to fit the screen) */
-.v>.aih:not(.sm){float:none;display:block;width:auto;height:auto;max-width:100%;object-fit:fill;border-radius:0;box-shadow:none;margin:6px 0 14px}
+/* pictures: no box, no cropping, always as wide as the page */
+.aih{display:block;width:100%;height:auto;margin:6px 0 14px}
 .spill,.v .panel{clear:both}
-.aihome{margin-top:12px}.aihome .aih{float:none;display:block;width:min(100%,230px);height:auto;margin:0 auto}
+.aihome{margin-top:12px}.aihome .aih{margin:0}
 .ctm{overflow-wrap:anywhere;font-size:16.5px}.ctm b{user-select:all;-webkit-user-select:all}
 .rvrep{position:relative;margin:16px 0 0;padding:14px;border-radius:20px;background:linear-gradient(140deg,rgba(255,200,60,.17),rgba(250,36,60,.2) 60%,rgba(255,200,60,.1));box-shadow:inset 0 0 0 1.5px rgba(255,205,80,.75),0 6px 22px rgba(255,190,50,.14)}
 .rvrep::before{content:"";position:absolute;top:-8px;left:28px;width:14px;height:14px;transform:rotate(45deg);background:#3a2a16;box-shadow:inset 1.5px 1.5px 0 rgba(255,205,80,.75)}
@@ -419,7 +417,7 @@ h1:focus,h1:focus-visible{outline:0!important;box-shadow:none!important}
 <section class="v" id="setup">
 <h1>🥇 Hi Waifu <span>NSFW setup</span></h1>
 <!-- SETUP PICTURE: upload a picture named setup (jpg, jpeg, png or webp) next to index.html. Until then nothing shows. -->
-<img class="aih jy" src="setup.jpg" data-n="setup.png setup.jpeg setup.webp" alt="" decoding="async" onerror="var n=this.dataset.n.split(' ');if(n[0]){this.src=n.shift();this.dataset.n=n.join(' ')}else this.remove()">
+<img class="aih jy" src="setup.jpg" style="display:none" onload="if(this.naturalWidth==736&&this.naturalHeight==736)this.remove();else this.style.display=''" data-n="setup.png setup.jpeg setup.webp" alt="" decoding="async" onerror="var n=this.dataset.n.split(' ');if(n[0]){this.src=n.shift();this.dataset.n=n.join(' ')}else this.remove()">
 <p class="sub">Do this once.</p>
 <div data-rv="guide" data-at="top"></div>
 <div class="gl stp dotset"><h4>🔴 Red dot on the Setup icon</h4><p class="dt1"></p><button type="button" class="btn jy dotb"></button></div>
