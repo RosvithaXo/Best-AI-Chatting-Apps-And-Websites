@@ -1,5 +1,5 @@
 Best AI Chatting App - GitHub details (copy and paste)
-Site: https://rosvithaxo.github.io/Best-AI-Chatting-App/
+Site: https://rosvithaxo.github.io/
 
 FILES TO UPLOAD (top level of the repo, no folders)
   index.html, README.md, cover.png, robots.txt, sitemap.xml
@@ -23,7 +23,7 @@ PAGES
   Settings > Pages > Source: Deploy from a branch > main > / (root) > Save
 
 GOOGLE SEARCH CONSOLE (search.google.com/search-console)
-  1. Add property > URL prefix > https://rosvithaxo.github.io/Best-AI-Chatting-App/
+  1. Add property > URL prefix > https://rosvithaxo.github.io/
   2. HTML file > Download (google....html). Do not rename or edit it.
   3. Upload it to the repo, top level, next to index.html. Commit.
   4. Wait 1-2 min, then press Verify in Search Console.

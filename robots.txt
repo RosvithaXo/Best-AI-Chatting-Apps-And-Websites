@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/sitemap.xml
+Sitemap: https://rosvithaxo.github.io/sitemap.xml
