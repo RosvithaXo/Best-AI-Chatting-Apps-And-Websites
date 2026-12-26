@@ -1,0 +1,27 @@
+name: Keep database awake
+
+on:
+  schedule:
+    - cron: "30 2,18 * * *" # every day at 8:00 AM and 12:00 AM India time
+  workflow_dispatch: # adds a "Run workflow" button
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read the reviews list
+        env:
+          URL: https://wyipzmknylqsefazyznp.supabase.co
+          KEY: sb_publishable_anAXtXOZmx8nnVOPr8htDA_CUNy73Hz
+        run: |
+          curl --fail-with-body -sS --retry 5 --retry-all-errors --max-time 30 \
+            -X POST "$URL/rest/v1/rpc/rv_list" \
+            -H "apikey: $KEY" \
+            -H "Authorization: Bearer $KEY" \
+            -H "Content-Type: application/json" \
+            -d '{"p_vid":"00000000-0000-4000-8000-000000000000","p_sort":"new","p_stars":null,"p_offset":0,"p_limit":1}' \
+            -o /dev/null
+          echo "Database answered. It is awake."
