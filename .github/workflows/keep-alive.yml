@@ -2,8 +2,11 @@ name: Keep database awake
 
 on:
   schedule:
-    - cron: "30 2,8,12,18 * * *" # 8 AM, 2 PM, 6 PM and 12 AM India time
+    - cron: "17 */3 * * *" # every 3 hours, at a quiet minute (2:47, 5:47, 8:47, 11:47 India time, AM and PM)
+    - cron: "40 14 * * *" # 8:10 PM India time
   workflow_dispatch: # adds a "Run workflow" button
+  push: # also runs whenever you update your site
+    branches: [main]
 
 permissions: {} # needs no access to the repo
 
