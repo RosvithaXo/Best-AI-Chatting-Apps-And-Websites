@@ -5,8 +5,7 @@ on:
     - cron: "30 2,8,12,18 * * *" # 8 AM, 2 PM, 6 PM and 12 AM India time
   workflow_dispatch: # adds a "Run workflow" button
 
-permissions:
-  issues: write # only used to post the status message
+permissions: {} # needs no access to the repo
 
 concurrency:
   group: keep-alive # never run two checks at once
@@ -21,7 +20,7 @@ jobs:
       SITE: https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/
       VISITOR: 00000000-0000-4000-8000-000000000000
     steps:
-      # ---------- 1. read the database (never changes anything) ----------
+      # reads the database, never changes anything
       - name: Check the database
         shell: bash
         run: |
@@ -119,47 +118,3 @@ jobs:
             echo "::error::The database did not answer properly. Check your Supabase dashboard."
             exit 1
           fi
-
-      # ---------- 2. tell the owner, also when the check failed ----------
-      - name: Send the status message
-        if: always()
-        shell: bash
-        env:
-          TOKEN: ${{ github.token }}
-          OWNER: ${{ github.repository_owner }}
-          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          TITLE="Database status"
-          KEEP=40 # older messages are deleted
-          API="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY"
-
-          gh_api() {
-            curl -sS --fail-with-body --retry 3 --max-time 30 \
-              -H "Authorization: Bearer $TOKEN" \
-              -H "Accept: application/vnd.github+json" "$@"
-          }
-
-          REPORT="$RUNNER_TEMP/report.md"
-          [ -s "$REPORT" ] || echo "## ❌ The check stopped before it finished" > "$REPORT"
-          printf '\n@%s · [Open this run](%s)\n' "$OWNER" "$RUN" >> "$REPORT"
-
-          # find the status issue, or make it the first time
-          num=$(gh_api -G "$API/issues" --data-urlencode "creator=github-actions[bot]" \
-            -d state=all -d per_page=100 | jq -r --arg t "$TITLE" \
-            '[.[] | select(.title==$t and (.pull_request|not))][0].number // empty')
-          if [ -z "$num" ]; then
-            num=$(jq -n --arg t "$TITLE" --arg o "$OWNER" \
-              '{title:$t,assignees:[$o],body:"Every automatic database check posts its result here. To stop the messages, tap Unsubscribe on this page."}' \
-              | gh_api -X POST "$API/issues" -d @- | jq -r .number)
-          fi
-
-          jq -n --rawfile b "$REPORT" '{body:$b}' \
-            | gh_api -X POST "$API/issues/$num/comments" -d @- > /dev/null
-          echo "Status message posted in issue #$num"
-
-          # keep only the newest messages (never touches other people's comments)
-          gh_api "$API/issues/$num/comments?per_page=100" \
-            | jq -r --argjson k "$KEEP" \
-              '[.[] | select(.user.login=="github-actions[bot]") | .id] | sort | .[:-$k][]' \
-            | while read -r id; do gh_api -X DELETE "$API/issues/comments/$id" > /dev/null || true; done
