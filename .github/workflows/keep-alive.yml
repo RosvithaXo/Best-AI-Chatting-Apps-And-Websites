@@ -2,26 +2,164 @@ name: Keep database awake
 
 on:
   schedule:
-    - cron: "30 2,18 * * *" # every day at 8:00 AM and 12:00 AM India time
+    - cron: "30 2,8,12,18 * * *" # 8 AM, 2 PM, 6 PM and 12 AM India time
   workflow_dispatch: # adds a "Run workflow" button
 
-permissions: {}
+permissions:
+  issues: write # only used to post the status message
+
+concurrency:
+  group: keep-alive # never run two checks at once
 
 jobs:
-  ping:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
+    env:
+      URL: https://wyipzmknylqsefazyznp.supabase.co
+      KEY: sb_publishable_anAXtXOZmx8nnVOPr8htDA_CUNy73Hz
+      SITE: https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/
+      VISITOR: 00000000-0000-4000-8000-000000000000
     steps:
-      - name: Read the reviews list
-        env:
-          URL: https://wyipzmknylqsefazyznp.supabase.co
-          KEY: sb_publishable_anAXtXOZmx8nnVOPr8htDA_CUNy73Hz
+      # ---------- 1. read the database (never changes anything) ----------
+      - name: Check the database
+        shell: bash
         run: |
-          curl --fail-with-body -sS --retry 5 --retry-all-errors --max-time 30 \
-            -X POST "$URL/rest/v1/rpc/rv_list" \
-            -H "apikey: $KEY" \
-            -H "Authorization: Bearer $KEY" \
-            -H "Content-Type: application/json" \
-            -d '{"p_vid":"00000000-0000-4000-8000-000000000000","p_sort":"new","p_stars":null,"p_offset":0,"p_limit":1}' \
-            -o /dev/null
-          echo "Database answered. It is awake."
+          set -uo pipefail
+          OUT="$(mktemp)"; ROWS="$(mktemp)"; STATS="$(mktemp)"
+          passed=0; failed=0; code=""; time=""
+
+          # ask <function> <json>: sends one question, sets code and time
+          ask() {
+            local info
+            : > "$OUT"
+            info=$(curl -sS --retry 4 --retry-all-errors --max-time 30 \
+              -o "$OUT" -w '%{http_code} %{time_total}' \
+              -X POST "$URL/rest/v1/rpc/$1" \
+              -H "apikey: $KEY" \
+              -H "Authorization: Bearer $KEY" \
+              -H "Content-Type: application/json" \
+              -d "$2") || true
+            info=$(tail -n 1 <<< "$info")
+            code="${info%% *}"; time="${info##* }"
+          }
+
+          # row <name> <answer>: writes one line of the report
+          row() {
+            if [ "$code" = "200" ] && [ -n "$2" ] && [ "$2" != "bad" ]; then
+              passed=$((passed + 1))
+              echo "OK      $1: $2 (${time}s)"
+              echo "| $1 | ✅ | $2 | ${time}s |" >> "$ROWS"
+            else
+              failed=$((failed + 1))
+              echo "FAILED  $1: code $code"; head -c 300 "$OUT"; echo ""
+              echo "| $1 | ❌ code $code | - | ${time}s |" >> "$ROWS"
+            fi
+          }
+
+          reviews() {
+            local body count
+            body=$(jq -nc --arg v "$VISITOR" --arg s "$2" --argjson n "$3" \
+              '{p_vid:$v,p_sort:$s,p_stars:$n,p_offset:0,p_limit:8}')
+            ask rv_list "$body"
+            count=$(jq -r 'if (.items|type)=="array" and (.total|type)=="number" then .total else "bad" end' "$OUT" 2>/dev/null) || count="bad"
+            row "$1" "$count"
+          }
+
+          reviews "Newest reviews" new null
+
+          # if the first question fails, the database is down: skip the rest
+          if [ "$failed" -eq 0 ]; then
+            reviews "Highest reviews" high null
+            reviews "Lowest reviews" low null
+            for s in 5 4 3 2 1; do reviews "$s star reviews" new "$s"; done
+
+            ask rv_stats "$(jq -nc --arg v "$VISITOR" '{p_vid:$v}')"
+            seen=$(jq -r 'if (.visitors|type)=="number" then .visitors else "bad" end' "$OUT" 2>/dev/null) || seen="bad"
+            row "Statistics (visitors)" "$seen"
+            if [ "$code" = "200" ] && [ "$seen" != "bad" ]; then
+              jq -r 'def n: if type=="number" then tostring else "-" end;
+                "👀 Visitors: \(.visitors|n) in total, \(.today|n) today, \(.week|n) in 7 days",
+                "⭐ Reviews: \(.reviews|n)",
+                "👍 It helped: \(.helped|n)"' "$OUT" | sed 's/^/- /' > "$STATS"
+            fi
+          fi
+
+          # is the website itself open?
+          web=$(curl -sSL --retry 3 --retry-all-errors --max-time 30 -o /dev/null -w '%{http_code}' "$SITE") || true
+          web=$(tail -n 1 <<< "$web")
+          if [ "$web" = "200" ]; then site="✅ open"; else site="❌ not opening (code $web)"; fi
+
+          if [ "$failed" -eq 0 ]; then title="✅ Your database is ALIVE"
+          else title="❌ Your database has a PROBLEM"; fi
+
+          {
+            echo "## $title"
+            echo ""
+            echo "**$(TZ=Asia/Kolkata date '+%d %b %Y, %I:%M %p') India time** · $passed passed, $failed failed · Website: $site"
+            echo ""
+            if [ "$failed" -gt 0 ]; then
+              echo "Open your [Supabase dashboard](https://supabase.com/dashboard) and check if the project is paused. If it is, resume it."
+              echo ""
+            fi
+            cat "$STATS"
+            echo ""
+            echo "<details><summary>All checks</summary>"
+            echo ""
+            echo "| Check | Result | Found | Time |"
+            echo "|---|---|---|---|"
+            cat "$ROWS"
+            echo ""
+            echo "</details>"
+          } > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+          echo "$passed passed, $failed failed. Website: $web"
+          if [ "$failed" -gt 0 ]; then
+            echo "::error::The database did not answer properly. Check your Supabase dashboard."
+            exit 1
+          fi
+
+      # ---------- 2. tell the owner, also when the check failed ----------
+      - name: Send the status message
+        if: always()
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          TITLE="Database status"
+          KEEP=40 # older messages are deleted
+          API="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY"
+
+          gh_api() {
+            curl -sS --fail-with-body --retry 3 --max-time 30 \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "Accept: application/vnd.github+json" "$@"
+          }
+
+          REPORT="$RUNNER_TEMP/report.md"
+          [ -s "$REPORT" ] || echo "## ❌ The check stopped before it finished" > "$REPORT"
+          printf '\n@%s · [Open this run](%s)\n' "$OWNER" "$RUN" >> "$REPORT"
+
+          # find the status issue, or make it the first time
+          num=$(gh_api -G "$API/issues" --data-urlencode "creator=github-actions[bot]" \
+            -d state=all -d per_page=100 | jq -r --arg t "$TITLE" \
+            '[.[] | select(.title==$t and (.pull_request|not))][0].number // empty')
+          if [ -z "$num" ]; then
+            num=$(jq -n --arg t "$TITLE" --arg o "$OWNER" \
+              '{title:$t,assignees:[$o],body:"Every automatic database check posts its result here. To stop the messages, tap Unsubscribe on this page."}' \
+              | gh_api -X POST "$API/issues" -d @- | jq -r .number)
+          fi
+
+          jq -n --rawfile b "$REPORT" '{body:$b}' \
+            | gh_api -X POST "$API/issues/$num/comments" -d @- > /dev/null
+          echo "Status message posted in issue #$num"
+
+          # keep only the newest messages (never touches other people's comments)
+          gh_api "$API/issues/$num/comments?per_page=100" \
+            | jq -r --argjson k "$KEEP" \
+              '[.[] | select(.user.login=="github-actions[bot]") | .id] | sort | .[:-$k][]' \
+            | while read -r id; do gh_api -X DELETE "$API/issues/comments/$id" > /dev/null || true; done
