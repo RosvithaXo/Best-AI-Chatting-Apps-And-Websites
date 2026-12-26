@@ -17,7 +17,7 @@ jobs:
     env:
       URL: https://wyipzmknylqsefazyznp.supabase.co
       KEY: sb_publishable_anAXtXOZmx8nnVOPr8htDA_CUNy73Hz
-      SITE: https://rosvithaxo.github.io/Best-AI-Chatting-Apps-And-Websites/
+      SITE: https://rosvithaxo.github.io/
       VISITOR: 00000000-0000-4000-8000-000000000000
     steps:
       # reads the database, never changes anything
